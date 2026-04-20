@@ -20,23 +20,40 @@ concept 1:
 
 concept 2:
 (brand story)
-powerful "Brand Story" bridges the gap between being just another software provider and being a partner in a company’s growth. For Pepeo, we want to lean into the concept of "metamorphosis"—the idea that digital transformation isn't just about adding new tools, but about a business evolving into a more agile, powerful version of itself.
+powerful "Brand Story" bridges the gap between being just another software provider and being a partner in 
+a company’s growth. For Pepeo, we want to lean into the concept of "metamorphosis"—the idea that digital transformation
+
+ isn't
+ just about adding new tools, but about a business evolving into a more agile, powerful version of itself.
 
 Here is a 2-paragraph "About Us" section designed for your website:
 
 The Pepeo Story
 The Catalyst for Change
-In an era where technology moves faster than ever, many businesses find themselves held back by fragmented systems and manual processes. Pepeo was founded on the belief that digital transformation should be a natural evolution, not a painful disruption. Inspired by the butterfly—the ultimate symbol of metamorphosis—we specialize in taking the "caterpillar" stages of traditional business operations and spinning them into high-performance, automated digital ecosystems. Whether it’s streamlining hospital management or building high-end retail platforms, we provide the digital wings that allow companies to soar in a competitive landscape.
+In an era where technology moves faster than ever, many businesses find themselves held back by fragmented systems and manual processes. 
+Pepeo was founded on the belief that digital transformation should be a natural evolution, 
+not a painful disruption. Inspired by the butterfly—the ultimate symbol of metamorphosis—we
+ specialize in taking the "caterpillar" stages of traditional business operations and spinning
+  them into high-performance, automated digital ecosystems. Whether it’s streamlining hospital management or 
+  building high-end retail platforms, we provide the digital wings that allow companies to soar in a competitive landscape.
 
 Innovation with Purpose
-At Pepeo, we don’t just write code; we engineer growth. By combining cutting-edge technologies like Django and Docker with a deep understanding of business logic, we deliver solutions that are as stable as they are innovative. Operating under the .tech banner, we represent the next generation of digital architects—dedicated to precision, transparency, and the pursuit of excellence. We aren't just building software; we are building the future of how businesses operate, one transformation at a time.
+At Pepeo, we don’t just write code; we engineer growth. By combining cutting-edge technologies like Django and Docker
+ with a deep understanding of business logic, we deliver solutions that are as stable 
+ as they are innovative. Operating under the .tech banner, we represent the next generation of digital
+  architects—dedicated to precision, transparency, and the pursuit of excellence. We aren't just building 
+  software; we are building the future of how businesses operate, one transformation at a time.
 
 Why this works for your Brand Guideline:
-PR Angle: It uses evocative imagery (the butterfly) to make technical services feel more human and accessible.
+PR Angle: It uses evocative imagery (the butterfly) to make technical services feel more human 
 
-Marketing Angle: It highlights your specific expertise (complex systems/automation) while positioning you as a premium service.
+and accessible.
 
-Founder Vision: It ties directly into your goal of helping businesses evolve through "digital transformation."
+Marketing Angle: It highlights your specific expertise (complex systems/automation) while positioning you 
+as a premium service.
+
+Founder Vision: It ties directly into your goal of helping businesses evolve 
+through "digital transformation."
 
 
 concept 3:
@@ -80,7 +97,41 @@ B. Implementation PriorityHospital Management System: Prioritize the Light Mode 
 
 concept 5: 
 (final brand guideline draft)
-🦋 Pepeo.tech | Brand Guidelines v1.0The Digital Metamorphosis Agency Internal Document | January 202601 | INTRODUCTION: The Catalyst for ChangeBrand Essence: Pepeo is a Swahili-inspired tech powerhouse dedicated to the "Metamorphosis" of modern business. We take fragmented, manual processes and evolve them into high-performance digital ecosystems.The Brand Story: > In an era of rapid disruption, Pepeo represents the bridge between traditional stability and future-ready innovation. Like the butterfly, our solutions are light, agile, and transformative, but their foundation is built on the rigid precision of modern circuitry.02 | LOGO: The Circuit ButterflyThe logo is our most valuable asset. It must be treated with respect to maintain our professional authority.The Symbol: A symmetrical butterfly where the wing patterns are replaced with integrated circuit paths.The Wordmark: Set in a geometric Sans-Serif. The .tech suffix is always present to signify our digital-native DNA.Clear Space: Maintain a "Safety Zone" around the logo equal to 20% of its total width.Logo Don'ts: * Do not stretch or distort the butterfly.Do not change the circuit colors to non-brand gradients.Do not place the navy logo on a dark background (use the Teal version).03 | COLOR: The Digital PaletteOur colors represent the balance between "Trust" (Navy) and "Innovation" (Teal).RoleNameHEXUse CasePrimaryDeep Space Navy#0A192FMain text, Dark mode backgrounds.SecondaryElectric Teal#00D2D3Primary buttons, Active UI states.AccentCyber Cyan#00B8D4Links, Hover glows, Icon accents.BaseGhost White#F8F9FALight mode backgrounds.04 | TYPOGRAPHY: The Voice of PrecisionConsistent typography ensures our message is readable and authoritative.Headlines (H1, H2, H3): Montserrat Bold * Why: Geometric and modern. Feels established and bold.Body Text: Inter Regular * Why: Optimized for screen readability in complex systems like our Hospital Management UI.Technical Data: JetBrains Mono * Why: Used for code blocks, version numbers, and technical specifications.05 | VOICE & TONE: The Wise ArchitectHow Pepeo.tech speaks to the world.The Personality: We are a "Wise Architect"—knowledgeable, steady, and visionary.Key Vocabulary: Transform, Evolve, Architect, Seamless, Scalable, Precision.Forbidden Words: Cheap, Quick-fix, Basic, Old-school.The Elevator Pitch: "We don't just write code; we engineer the metamorphosis of your business into a digital-first leader."06 | DIGITAL ASSETS & UIFor our developers building the Hospital System and the Pepeo landing page.The 8pt Grid: All UI elements should be spaced in increments of 8px (8, 16, 24, 32, 64).Buttons: 4px border-radius. High-contrast Teal backgrounds with White text.Shadows: Use soft, blurred "Neon" glows (#00D2D3 at 20% opacity) for active elements in Dark Mode.07 | PR & EXTERNAL COMMSEmail Signature: Use the Deep Space Navy for name/title and the Electric Teal for the Pepeo.tech link.Social Media: Imagery should be "High-Key" (bright and clean) with a subtle teal tint in the shadows to unify the feed.
+🦋 Pepeo.tech | Brand Guidelines v1.0The Digital Metamorphosis Agency Internal Document | January 202601 | INTRODUCTION
+: The Catalyst for ChangeBrand Essence: Pepeo is a Swahili-inspired tech powerhouse dedicated to the "Metamorphosis"
+ of modern business. We take fragmented, manual processes and evolve them into high-performance digital ecosystems.
+ The Brand Story: > In an era of rapid disruption, Pepeo represents the bridge between traditional stability and future-ready innovation.
+  Like the butterfly, our solutions are light, agile, and transformative, but their foundation is built on the rigid 
+  precision of modern circuitry.02 | LOGO: The Circuit ButterflyThe logo is our most valuable asset. 
+  It must be treated with respect to maintain our professional authority.The Symbol: A symmetrical 
+  butterfly where the wing patterns are replaced with integrated circuit paths.The Wordmark: 
+  Set in a geometric Sans-Serif. The .tech suffix is always present to signify our digital-native DNA.Clear Space:
+   Maintain a "Safety Zone" around the logo equal to 20% of its total 
+   width.Logo Don'ts: * Do not stretch or distort the butterfly.Do 
+   not change the circuit colors to non-brand gradients.Do not place 
+   the navy logo on a dark background (use the Teal version).03 | COLOR: 
+   The Digital PaletteOur colors represent the balance between "Trust" 
+   (Navy) and "Innovation" (Teal).RoleNameHEXUse CasePrimaryDeep 
+   Space Navy#0A192FMain text, Dark mode backgrounds.SecondaryElectric
+    Teal#00D2D3Primary buttons, Active UI states.AccentCyber 
+    Cyan#00B8D4Links, Hover glows, Icon accents.BaseGhost White#F8F9FALight
+     mode backgrounds.04 | TYPOGRAPHY: The Voice of PrecisionConsistent 
+     typography ensures our message is readable and authoritative.Headlines
+      (H1, H2, H3): Montserrat Bold * Why: Geometric and modern. Feels
+       established and bold.Body Text: Inter Regular * Why: Optimized 
+       for screen readability in complex systems like our Hospital
+        Management UI.Technical Data: JetBrains Mono * Why: Used for code 
+        blocks, version numbers, and technical specifications.05 | 
+        VOICE & TONE: The Wise ArchitectHow Pepeo.tech speaks to the world.
+        The Personality: We are a "Wise Architect"—knowledgeable, steady,
+         and visionary.Key Vocabulary: Transform, Evolve, Architect, 
+         Seamless, Scalable, Precision.Forbidden Words: Cheap, Quick-fix,
+          Basic, Old-school.The Elevator Pitch: "We don't just write code; 
+          we engineer the metamorphosis of your business into a digital-first 
+          leader."06 | DIGITAL ASSETS & UIFor our developers building the 
+          Hospital System and the Pepeo landing page.The 8pt Grid: All UI 
+          elements should be spaced in increments of 8px (8, 16, 24, 32, 64).
+          Buttons: 4px border-radius. High-contrast Teal backgrounds with White text.Shadows: Use soft, blurred "Neon" glows (#00D2D3 at 20% opacity) for active elements in Dark Mode.07 | PR & EXTERNAL COMMSEmail Signature: Use the Deep Space Navy for name/title and the Electric Teal for the Pepeo.tech link.Social Media: Imagery should be "High-Key" (bright and clean) with a subtle teal tint in the shadows to unify the feed.
 
 
 concept 6: 
