@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pepeo.tech | The Catalyst for Digital Metamorphosis</title>
+    <link rel="icon" type="image/png" href="./assets/logoalphaicon.png">
+    <link rel="apple-touch-icon" href="./assets/logoalphaicon.png">
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -63,17 +65,17 @@
             box-shadow: 0 0 25px rgba(6, 182, 212, 0.6);
         }
 
-        /* Abstract Node Canvas */
+        /* Hero Butterfly Canvas */
         #node-canvas {
             position: absolute;
             top: 0; left: 0;
             width: 100%; height: 100%;
             z-index: 0;
-            opacity: 0.6;
+            opacity: 0.58;
             pointer-events: none;
         }
         
-        .dark #node-canvas { opacity: 0.3; }
+        .dark #node-canvas { opacity: 0.34; }
 
         /* Circuit Card Glow */
         .circuit-card {
@@ -111,7 +113,7 @@
             <a href="#" class="flex items-center space-x-3 group z-50">
                 <div class="w-40 h-10 flex items-center relative text-slate-900 dark:text-pepeo-light">
                     <!-- Inline SVG wrapper for safe display -->
-                    <img src="./assets/pepeologobrand.svg" alt="Pepeo.tech" class="h-12 absolute left-0 text-current z-10 transition-transform group-hover:scale-105" />
+                    <img src="./assets/logoalpha.png" alt="Pepeo.tech" class="h-64 w-auto absolute left-0 z-10 transition-transform group-hover:scale-105 object-contain" />
                 </div>
             </a>
 
@@ -198,7 +200,7 @@
         <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
             <div class="gsap-reveal bg-pepeo-slate dark:bg-pepeo-navy p-12 rounded-2xl relative overflow-hidden shadow-2xl">
                 <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full bg-pepeo-coral blur-3xl opacity-20"></div>
-                <img src="./assets/pepeologo.svg" alt="The Circuit Butterfly" class="w-48 h-48 mx-auto relative z-10 drop-shadow-2xl opacity-90 hover:scale-105 transition-transform duration-700">
+                <img src="./assets/logoalphaicon.png" alt="Pepeo icon" class="w-48 h-48 mx-auto relative z-10 drop-shadow-2xl opacity-90 hover:scale-105 transition-transform duration-700 object-contain">
             </div>
             
             <div class="gsap-reveal space-y-6">
@@ -355,11 +357,7 @@
     <footer class="bg-[#040D1B] border-t border-pepeo-slate py-16 text-gray-400 text-sm font-mono">
         <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
             <div class="flex items-center space-x-4 mb-6 md:mb-0">
-                <img src="./assets/pepeologo.svg" class="h-8 w-8 opacity-50 hover:opacity-100 transition-opacity" alt="Pepeo Logo"/>
-                <div>
-                    <p class="text-white font-bold text-base font-sans tracking-widest">PEPEO<span class="text-pepeo-teal">.tech</span></p>
-                    <p class="text-xs">The Digital Metamorphosis Agency</p>
-                </div>
+                <img src="./assets/logoalpha.png" class="h-20 w-auto opacity-80 hover:opacity-100 transition-opacity object-contain" alt="Pepeo Logo"/>
             </div>
             
             <div class="text-center md:text-right space-y-2">
@@ -371,63 +369,260 @@
 
     <!-- Interactive Canvas & GSAP Logic -->
     <script>
-        // --- Abstract Circuit Canvas Animation ---
+        // --- Interactive Butterfly Swarm Animation ---
         const canvas = document.getElementById('node-canvas');
         const ctx = canvas.getContext('2d');
         let width, height;
-        let particles = [];
-        const config = { particleCount: 70, baseRadius: 1.5, connectionDistance: 150 };
+        let butterflies = [];
+        const isTouchDevice = window.matchMedia('(hover: none)').matches;
+        const pointer = {
+            x: 0,
+            y: 0,
+            active: false,
+            strength: isTouchDevice ? 0.14 : 0.2,
+        };
+        const config = {
+            count: window.innerWidth < 768 ? 8 : 14,
+            minSize: window.innerWidth < 768 ? 5.1 : 6.2,
+            maxSize: window.innerWidth < 768 ? 8.3 : 10.9,
+            maxSpeed: 0.24,
+            margin: 70,
+            cohesion: 0.002,
+            separation: 0.0085,
+            alignment: 0.0017,
+            wander: 0.0019,
+        };
+
+        function rand(min, max) {
+            return Math.random() * (max - min) + min;
+        }
+
+        function clamp(value, min, max) {
+            return Math.max(min, Math.min(max, value));
+        }
+
+        function createButterfly() {
+            const size = rand(config.minSize, config.maxSize);
+            return {
+                x: rand(-config.margin, width + config.margin),
+                y: rand(height * 0.1, height * 0.82),
+                vx: rand(-0.11, 0.11),
+                vy: rand(-0.065, 0.065),
+                flutterPhase: rand(0, Math.PI * 2),
+                flutterSpeed: rand(0.03, 0.055),
+                turnNoise: rand(0.0008, 0.0022),
+                size,
+                hueShift: rand(-10, 10),
+                tilt: rand(-0.09, 0.09),
+                depth: rand(0.78, 1.14),
+                orbitPhase: rand(0, Math.PI * 2),
+            };
+        }
+
+        function drawWingPair(size, wingSpread, wingLift, side, fillA, fillB, strokeColor) {
+            const sx = side;
+            ctx.save();
+            ctx.scale(sx, 1);
+
+            const foreWing = ctx.createRadialGradient(size * 0.34, -size * 0.33, 0, size * 0.34, -size * 0.33, wingSpread * 1.15);
+            foreWing.addColorStop(0, fillA);
+            foreWing.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = foreWing;
+            ctx.beginPath();
+            ctx.moveTo(0, -size * 0.1);
+            ctx.bezierCurveTo(size * 0.3, -size * 1.15, size * 1.35, -size * 0.95, wingSpread, -size * 0.08 - wingLift);
+            ctx.bezierCurveTo(size * 1.22, size * 0.05, size * 0.62, size * 0.18, 0, size * 0.14);
+            ctx.closePath();
+            ctx.fill();
+
+            const hindWing = ctx.createRadialGradient(size * 0.22, size * 0.26, 0, size * 0.22, size * 0.26, wingSpread * 0.95);
+            hindWing.addColorStop(0, fillB);
+            hindWing.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = hindWing;
+            ctx.beginPath();
+            ctx.moveTo(0, size * 0.1);
+            ctx.bezierCurveTo(size * 0.4, size * 0.16, size * 1.06, size * 0.56 + wingLift * 0.18, size * 0.72, size * 1.05);
+            ctx.bezierCurveTo(size * 0.32, size * 1.1, size * 0.12, size * 0.76, 0, size * 0.35);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.strokeStyle = strokeColor;
+            ctx.lineWidth = Math.max(0.7, size * 0.06);
+            ctx.beginPath();
+            ctx.moveTo(size * 0.08, size * 0.03);
+            ctx.quadraticCurveTo(size * 0.88, -size * 0.3, wingSpread * 0.8, -size * 0.22);
+            ctx.moveTo(size * 0.06, size * 0.19);
+            ctx.quadraticCurveTo(size * 0.62, size * 0.54, size * 0.54, size * 0.92);
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        function drawButterfly(b, isDark) {
+            const flap = 0.5 + 0.5 * Math.sin(b.flutterPhase);
+            const wingSpread = b.size * (0.68 + flap * 0.78);
+            const wingLift = b.size * (0.16 + flap * 0.28);
+            const bodyLen = b.size * 1.56;
+            const heading = Math.atan2(b.vy, b.vx || 0.001);
+
+            const strokeColor = isDark ? 'rgba(236, 248, 255, 0.18)' : 'rgba(41, 70, 84, 0.2)';
+            const fillA = isDark ? 'hsla(' + (194 + b.hueShift) + ', 92%, 78%, 0.25)' : 'hsla(' + (188 + b.hueShift) + ', 78%, 68%, 0.18)';
+            const fillB = isDark ? 'hsla(' + (334 + b.hueShift) + ', 88%, 80%, 0.23)' : 'hsla(' + (340 + b.hueShift) + ', 70%, 76%, 0.16)';
+            const bodyColor = isDark ? 'rgba(20, 40, 72, 0.75)' : 'rgba(34, 52, 74, 0.62)';
+
+            ctx.save();
+            ctx.translate(b.x, b.y);
+            ctx.rotate(heading + b.tilt * 0.7);
+            ctx.scale(b.depth, b.depth);
+
+            drawWingPair(b.size, wingSpread, wingLift, -1, fillA, fillB, strokeColor);
+            drawWingPair(b.size, wingSpread, wingLift, 1, fillA, fillB, strokeColor);
+
+            const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, b.size * 2.15);
+            glow.addColorStop(0, isDark ? 'rgba(210, 245, 255, 0.08)' : 'rgba(188, 218, 230, 0.06)');
+            glow.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(0, 0, b.size * 2.15, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = bodyColor;
+            ctx.lineWidth = Math.max(0.95, b.size * 0.14);
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(0, -bodyLen * 0.5);
+            ctx.lineTo(0, bodyLen * 0.55);
+            ctx.stroke();
+
+            ctx.lineWidth = Math.max(0.7, b.size * 0.08);
+            ctx.beginPath();
+            ctx.moveTo(0, -bodyLen * 0.45);
+            ctx.quadraticCurveTo(-b.size * 0.22, -bodyLen * 0.95, -b.size * 0.58, -bodyLen * 1.08);
+            ctx.moveTo(0, -bodyLen * 0.45);
+            ctx.quadraticCurveTo(b.size * 0.22, -bodyLen * 0.95, b.size * 0.58, -bodyLen * 1.08);
+            ctx.stroke();
+
+            ctx.restore();
+        }
 
         function initCanvas() {
             width = canvas.width = window.innerWidth;
             height = canvas.height = window.innerHeight;
-            particles = [];
-            for (let i = 0; i < config.particleCount; i++) {
-                particles.push({
-                    x: Math.random() * width,
-                    y: Math.random() * height,
-                    vx: (Math.random() - 0.5) * 0.5,
-                    vy: (Math.random() - 0.5) * 0.5
-                });
+            config.count = window.innerWidth < 768 ? 8 : 14;
+            config.minSize = window.innerWidth < 768 ? 5.1 : 6.2;
+            config.maxSize = window.innerWidth < 768 ? 8.3 : 10.9;
+            butterflies = [];
+            for (let i = 0; i < config.count; i++) {
+                butterflies.push(createButterfly());
             }
         }
-        
+
         function animate() {
             ctx.clearRect(0, 0, width, height);
-            
-            // Check HTML class for dark mode colors
+
             const isDark = document.documentElement.classList.contains('dark');
-            const dotColor = isDark ? '#00D2D3' : '#0A192F';
-            const lineColorBase = isDark ? '0, 210, 211' : '10, 25, 47';
+            let cx = 0;
+            let cy = 0;
+            let cvx = 0;
+            let cvy = 0;
 
-            for (let i = 0; i < particles.length; i++) {
-                let p = particles[i];
-                p.x += p.vx;
-                p.y += p.vy;
+            for (let i = 0; i < butterflies.length; i++) {
+                cx += butterflies[i].x;
+                cy += butterflies[i].y;
+                cvx += butterflies[i].vx;
+                cvy += butterflies[i].vy;
+            }
 
-                if (p.x < 0 || p.x > width) p.vx *= -1;
-                if (p.y < 0 || p.y > height) p.vy *= -1;
+            cx /= butterflies.length;
+            cy /= butterflies.length;
+            cvx /= butterflies.length;
+            cvy /= butterflies.length;
 
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, config.baseRadius, 0, Math.PI * 2);
-                ctx.fillStyle = dotColor;
-                ctx.fill();
+            for (let i = 0; i < butterflies.length; i++) {
+                const b = butterflies[i];
 
-                for (let j = i + 1; j < particles.length; j++) {
-                    let p2 = particles[j];
-                    let dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-                    if (dist < config.connectionDistance) {
-                        ctx.beginPath();
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(p2.x, p2.y);
-                        ctx.strokeStyle = `rgba(${lineColorBase}, ${1 - dist / config.connectionDistance})`;
-                        ctx.lineWidth = 0.5;
-                        ctx.stroke();
+                b.flutterPhase += b.flutterSpeed;
+                b.orbitPhase += 0.0023;
+
+                b.vx += (Math.random() - 0.5) * b.turnNoise + Math.cos(b.orbitPhase) * config.wander;
+                b.vy += (Math.random() - 0.5) * b.turnNoise * 0.66 + Math.sin(b.orbitPhase) * config.wander * 0.7;
+
+                b.vx += (cx - b.x) * config.cohesion * 0.016;
+                b.vy += (cy - b.y) * config.cohesion * 0.02;
+                b.vx += cvx * config.alignment;
+                b.vy += cvy * config.alignment;
+
+                for (let j = 0; j < butterflies.length; j++) {
+                    if (i === j) continue;
+                    const other = butterflies[j];
+                    const dx = b.x - other.x;
+                    const dy = b.y - other.y;
+                    const distSq = dx * dx + dy * dy;
+                    if (distSq > 0 && distSq < 950) {
+                        b.vx += (dx / distSq) * config.separation;
+                        b.vy += (dy / distSq) * config.separation;
                     }
                 }
+
+                if (pointer.active) {
+                    const dx = pointer.x - b.x;
+                    const dy = pointer.y - b.y;
+                    const dist = Math.hypot(dx, dy) || 1;
+                    if (dist < 260) {
+                        const influence = (1 - dist / 260) * pointer.strength;
+                        b.vx += (dx / dist) * influence * 0.026;
+                        b.vy += (dy / dist) * influence * 0.026;
+                    }
+                }
+
+                b.vx *= 0.996;
+                b.vy *= 0.996;
+                b.vx = clamp(b.vx, -config.maxSpeed, config.maxSpeed);
+                b.vy = clamp(b.vy, -config.maxSpeed * 0.78, config.maxSpeed * 0.78);
+
+                b.x += b.vx + Math.sin(b.flutterPhase * 0.2) * 0.05;
+                b.y += b.vy + Math.cos(b.flutterPhase * 0.15) * 0.04;
+
+                if (b.x < -config.margin) b.x = width + config.margin;
+                if (b.x > width + config.margin) b.x = -config.margin;
+                if (b.y < -config.margin) b.y = height * 0.7;
+                if (b.y > height * 0.9 + config.margin) b.y = rand(height * 0.12, height * 0.56);
+
+                drawButterfly(b, isDark);
             }
+
             requestAnimationFrame(animate);
         }
+
+        function updatePointerPosition(clientX, clientY) {
+            pointer.x = clientX;
+            pointer.y = clientY;
+            pointer.active = true;
+        }
+
+        window.addEventListener('mousemove', function(event) {
+            updatePointerPosition(event.clientX, event.clientY);
+        });
+
+        window.addEventListener('mouseleave', function() {
+            pointer.active = false;
+        });
+
+        window.addEventListener('touchstart', function(event) {
+            const touch = event.touches[0];
+            if (!touch) return;
+            updatePointerPosition(touch.clientX, touch.clientY);
+        }, { passive: true });
+
+        window.addEventListener('touchmove', function(event) {
+            const touch = event.touches[0];
+            if (!touch) return;
+            updatePointerPosition(touch.clientX, touch.clientY);
+        }, { passive: true });
+
+        window.addEventListener('touchend', function() {
+            pointer.active = false;
+        }, { passive: true });
 
         window.addEventListener('resize', initCanvas);
         initCanvas();
