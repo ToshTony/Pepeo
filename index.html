@@ -1,9 +1,36 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WHFDQ5PM');</script>
+    <!-- End Google Tag Manager -->
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pepeo.tech | The Catalyst for Digital Metamorphosis</title>
+    <title>Pepeo.tech | Digital Transformation Agency in Nairobi, Kenya</title>
+    <meta name="description" content="Pepeo.tech builds premium digital transformation systems, custom software, hospital management systems, ERP platforms, UI/UX, and SEO-led websites for businesses in Nairobi and beyond.">
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+    <meta name="author" content="Pepeo.tech">
+    <link rel="canonical" href="https://pepeo.tech/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Pepeo.tech">
+    <meta property="og:title" content="Pepeo.tech | Digital Transformation Agency in Nairobi, Kenya">
+    <meta property="og:description" content="Pepeo.tech builds premium digital transformation systems, custom software, hospital management systems, ERP platforms, UI/UX, and SEO-led websites.">
+    <meta property="og:url" content="https://pepeo.tech/">
+    <meta property="og:image" content="https://pepeo.tech/assets/brand-image.svg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Pepeo.tech | Digital Transformation Agency in Nairobi, Kenya">
+    <meta name="twitter:description" content="Premium digital transformation, custom software, HMS, ERP, UI/UX, and SEO-led websites for modern businesses.">
+    <meta name="twitter:image" content="https://pepeo.tech/assets/brand-image.svg">
+
+    <meta name="theme-color" content="#0A192F">
+    <meta name="color-scheme" content="light dark">
     <link rel="icon" type="image/png" href="./assets/logoalphaicon.png">
     <link rel="apple-touch-icon" href="./assets/logoalphaicon.png">
     
@@ -49,6 +76,76 @@
             }
         }
     </script>
+
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "WebSite",
+                    "@id": "https://pepeo.tech/#website",
+                    "url": "https://pepeo.tech/",
+                    "name": "Pepeo.tech",
+                    "description": "Digital transformation agency in Nairobi, Kenya.",
+                    "publisher": { "@id": "https://pepeo.tech/#organization" }
+                },
+                {
+                    "@type": "Organization",
+                    "@id": "https://pepeo.tech/#organization",
+                    "name": "Pepeo.tech",
+                    "url": "https://pepeo.tech/",
+                    "logo": "https://pepeo.tech/assets/logoalpha.png",
+                    "image": "https://pepeo.tech/assets/brand-image.svg",
+                    "description": "Premium digital transformation agency building custom software, HMS, ERP, UI/UX, and growth systems.",
+                    "sameAs": [],
+                    "address": {
+                        "@type": "PostalAddress",
+                        "addressLocality": "Karen, Nairobi",
+                        "addressRegion": "Nairobi County",
+                        "addressCountry": "KE"
+                    },
+                    "areaServed": ["Kenya", "Africa", "Global"],
+                    "knowsAbout": ["Digital Transformation", "Custom Software Development", "Hospital Management Systems", "ERP Systems", "UI/UX Design", "SEO"],
+                    "contactPoint": [
+                        {
+                            "@type": "ContactPoint",
+                            "contactType": "sales",
+                            "email": "info@pepeo.tech"
+                        },
+                        {
+                            "@type": "ContactPoint",
+                            "contactType": "support",
+                            "email": "support@pepeo.tech"
+                        }
+                    ]
+                },
+                {
+                    "@type": "LocalBusiness",
+                    "@id": "https://pepeo.tech/#localbusiness",
+                    "name": "Pepeo.tech",
+                    "url": "https://pepeo.tech/",
+                    "image": "https://pepeo.tech/assets/brand-image.svg",
+                    "priceRange": "Premium",
+                    "address": {
+                        "@type": "PostalAddress",
+                        "streetAddress": "Karen",
+                        "addressLocality": "Nairobi",
+                        "addressRegion": "Nairobi County",
+                        "addressCountry": "KE"
+                    },
+                    "areaServed": ["Nairobi", "Kenya", "East Africa"],
+                    "makesOffer": [
+                        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Digital Transformation" } },
+                        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Software Development" } },
+                        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Hospital Management Systems" } },
+                        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "ERP Systems" } },
+                        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "UI/UX Design" } },
+                        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SEO Strategy" } }
+                    ]
+                }
+            ]
+        }
+        </script>
     
     <style>
         /* Custom Styles & Utilities */
@@ -100,10 +197,15 @@
     </style>
 </head>
 
-<body x-data="{ darkMode: true, scrolled: false, mobileMenu: false }" 
-      x-init="$watch('darkMode', val => val ? document.documentElement.classList.add('dark') : document.documentElement.classList.remove('dark')); document.documentElement.classList.add('dark')"
+<body x-data="{ darkMode: false, scrolled: false, mobileMenu: false }" 
+    x-init="const savedTheme = localStorage.getItem('pepeo-theme'); if (savedTheme === 'dark') darkMode = true; else if (savedTheme === 'light') darkMode = false; document.documentElement.classList.toggle('dark', darkMode); $watch('darkMode', val => { document.documentElement.classList.toggle('dark', val); localStorage.setItem('pepeo-theme', val ? 'dark' : 'light'); })"
       @scroll.window="scrolled = (window.pageYOffset > 50)"
       class="bg-pepeo-light dark:bg-pepeo-navy text-slate-800 dark:text-pepeo-light font-sans antialiased overflow-x-hidden leading-relaxed">
+
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WHFDQ5PM"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
 
     <!-- Header / Navbar -->
     <header :class="scrolled ? 'bg-white/80 dark:bg-pepeo-navy/80 backdrop-blur-md border-b border-gray-200 dark:border-pepeo-slate shadow-sm' : 'bg-transparent'" 
