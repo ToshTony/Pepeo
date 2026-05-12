@@ -202,10 +202,15 @@
       @scroll.window="scrolled = (window.pageYOffset > 50)"
       class="bg-pepeo-light dark:bg-pepeo-navy text-slate-800 dark:text-pepeo-light font-sans antialiased overflow-x-hidden leading-relaxed">
 
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WHFDQ5PM"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
+        <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXJ05HE0VB"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-DXJ05HE0VB');
+    </script>
 
     <!-- Header / Navbar -->
     <header :class="scrolled ? 'bg-white/80 dark:bg-pepeo-navy/80 backdrop-blur-md border-b border-gray-200 dark:border-pepeo-slate shadow-sm' : 'bg-transparent'" 
